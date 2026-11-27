@@ -10,7 +10,6 @@ plugins {
 }
 
 version = providers.gradleProperty("mod_version").get() + "+" + sc.current.version
-group = providers.gradleProperty("maven_group").get()
 base.archivesName = rootProject.name
 
 repositories {
