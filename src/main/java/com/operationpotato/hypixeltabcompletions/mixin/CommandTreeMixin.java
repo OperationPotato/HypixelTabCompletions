@@ -7,7 +7,8 @@ import com.operationpotato.hypixeltabcompletions.commands.*;
 import com.operationpotato.hypixeltabcompletions.utils.Utils;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.commands.SharedSuggestionProvider;
+//? if <=26.3
+//import net.minecraft.commands.SharedSuggestionProvider;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -15,7 +16,9 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(targets = "net.minecraft.network.protocol.game.ClientboundCommandsPacket$NodeResolver")
 public class CommandTreeMixin {
     @ModifyExpressionValue(method = "resolve", at = @At(value = "INVOKE", target = "Lnet/minecraft/network/protocol/game/ClientboundCommandsPacket$NodeResolver;resolve(I)Lcom/mojang/brigadier/tree/CommandNode;", ordinal = 1))
-    public CommandNode<? extends SharedSuggestionProvider> modifyCommandSuggestions(CommandNode<SharedSuggestionProvider> original) {
+    //~ if >26.3 '<SharedSuggestionProvider>' -> '?'
+    //~ if >26.3 ' CommandNode<? extends SharedSuggestionProvider>' -> ' CommandNode<?>'
+    public CommandNode<?> modifyCommandSuggestions(CommandNode<?> original) {
         if (!Utils.INSTANCE.isOnHypixel() || !(original instanceof LiteralCommandNode<?> literal)) return original;
         String name = literal.getLiteral();
 

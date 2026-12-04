@@ -8,14 +8,14 @@ import com.operationpotato.hypixeltabcompletions.utils.Utils
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
-import net.minecraft.commands.SharedSuggestionProvider
+import net.minecraft.commands.suggestions.SuggestionContext
 
 object Status {
     private val options = listOf("online", "away", "busy", "offline")
 
     private val statusSuggestions: RequiredArgumentBuilder<FabricClientCommandSource, String> =
         argument("status", StringArgumentType.string()).suggests { _, builder ->
-            SharedSuggestionProvider.suggest(options, builder)
+            SuggestionContext.suggest(options, builder)
         }
 
     private val rawCommandNode: LiteralArgumentBuilder<FabricClientCommandSource> =

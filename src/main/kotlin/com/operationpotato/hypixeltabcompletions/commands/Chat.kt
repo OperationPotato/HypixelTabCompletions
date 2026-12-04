@@ -8,7 +8,7 @@ import com.operationpotato.hypixeltabcompletions.utils.Utils
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
-import net.minecraft.commands.SharedSuggestionProvider
+import net.minecraft.commands.suggestions.SuggestionContext
 
 object Chat {
     // "a", "g", and "skyblock-coop" exist but are excluded to clean up the completions.
@@ -18,7 +18,7 @@ object Chat {
     private val channelSuggestions: RequiredArgumentBuilder<FabricClientCommandSource, String> =
         argument("channel", StringArgumentType.string())
             .suggests { _, builder ->
-                SharedSuggestionProvider.suggest(channels, builder)
+                SuggestionContext.suggest(channels, builder)
             }
 
     private val rawCommandNode: LiteralArgumentBuilder<FabricClientCommandSource> =
