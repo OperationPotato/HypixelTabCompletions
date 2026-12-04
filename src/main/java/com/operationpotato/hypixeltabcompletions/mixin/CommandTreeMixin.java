@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(targets = "net.minecraft.network.protocol.game.ClientboundCommandsPacket$NodeResolver")
 public class CommandTreeMixin {
     @ModifyExpressionValue(method = "resolve", at = @At(value = "INVOKE", target = "Lnet/minecraft/network/protocol/game/ClientboundCommandsPacket$NodeResolver;resolve(I)Lcom/mojang/brigadier/tree/CommandNode;", ordinal = 1))
-    //~ if >26.3 '<SharedSuggestionProvider>' -> '?'
+    //~ if >26.3 '<SharedSuggestionProvider>' -> '<?>'
     //~ if >26.3 ' CommandNode<? extends SharedSuggestionProvider>' -> ' CommandNode<?>'
     public CommandNode<?> modifyCommandSuggestions(CommandNode<?> original) {
         if (!Utils.INSTANCE.isOnHypixel() || !(original instanceof LiteralCommandNode<?> literal)) return original;
