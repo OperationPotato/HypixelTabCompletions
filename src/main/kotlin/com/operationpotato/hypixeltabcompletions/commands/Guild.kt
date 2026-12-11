@@ -2,6 +2,7 @@ package com.operationpotato.hypixeltabcompletions.commands
 
 import com.mojang.brigadier.CommandDispatcher
 import net.minecraft.commands.arguments.StringArgument
+import net.minecraft.commands.arguments.IntegerArgument
 import com.mojang.brigadier.builder.LiteralArgumentBuilder
 import com.mojang.brigadier.builder.RequiredArgumentBuilder
 import com.mojang.brigadier.tree.LiteralCommandNode
@@ -19,8 +20,14 @@ object Guild {
     private val guildNameArgument: RequiredArgumentBuilder<FabricClientCommandSource, String> =
         argument("name", StringArgument.greedyString())
 
+    private val unknownArgument: RequiredArgumentBuilder<FabricClientCommandSource, String> =
+        argument("argument", StringArgument.greedyString())
+
     private val playerArgument: RequiredArgumentBuilder<FabricClientCommandSource, EntitySelector> =
         argument("player", EntityArgument.player())
+
+    private val pageArgument: RequiredArgumentBuilder<FabricClientCommandSource, Int> =
+        argument("page", IntegerArgument.integer(1))
 
     private val memberArgument: RequiredArgumentBuilder<FabricClientCommandSource, String> =
         argument("member", StringArgument.string())
@@ -39,10 +46,12 @@ object Guild {
         literal("guild")
             .requires(Utils.onHypixel)
             .then(literal("chat").then(messageArgument))
+            .then(literal("officerchat").then(messageArgument))
 
             .then(literal("create").then(guildNameArgument))
             .then(literal("rename").then(guildNameArgument))
             .then(literal("join").then(guildNameArgument))
+            .then(literal("accept").then(guildNameArgument))
 
             .then(literal("invite").then(playerArgument))
 
@@ -58,31 +67,32 @@ object Guild {
             .then(literal("mute").then(memberArgument))
             .then(literal("unmute").then(memberArgument))
 
-            .then(literal("accept"))
-            .then(literal("disband"))
+            .then(literal("top").then(pageArgument))
+            .then(literal("log").then(pageArgument))
+
+            // default to greedy
+            .then(literal("disband").then(unknownArgument))
+            .then(literal("permissions").then(unknownArgument))
+            .then(literal("settings").then(unknownArgument))
+            .then(literal("slow").then(unknownArgument))
+            .then(literal("tag").then(unknownArgument))
+            .then(literal("tagcolor").then(unknownArgument))
+            .then(literal("leave").then(unknownArgument))
+
             .then(literal("discord"))
             .then(literal("help"))
             .then(literal("history"))
             .then(literal("info"))
-            .then(literal("leave"))
-            .then(literal("log"))
             .then(literal("members"))
             .then(literal("menu"))
             .then(literal("motd"))
             .then(literal("mypermissions"))
             .then(literal("notifications"))
-            .then(literal("officerchat"))
             .then(literal("online"))
             .then(literal("onlinemode"))
             .then(literal("party"))
-            .then(literal("permissions"))
             .then(literal("quest"))
-            .then(literal("settings"))
-            .then(literal("slow"))
-            .then(literal("tag"))
-            .then(literal("tagcolor"))
             .then(literal("toggle"))
-            .then(literal("top"))
 
     @JvmStatic
     val commandNode: LiteralCommandNode<FabricClientCommandSource> = rawCommandNode.build()
