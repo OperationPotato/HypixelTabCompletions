@@ -1,7 +1,7 @@
 package com.operationpotato.hypixeltabcompletions.commands
 
 import com.mojang.brigadier.CommandDispatcher
-import com.mojang.brigadier.arguments.StringArgumentType
+import net.minecraft.commands.arguments.StringArgument
 import com.mojang.brigadier.builder.LiteralArgumentBuilder
 import com.mojang.brigadier.builder.RequiredArgumentBuilder
 import com.mojang.brigadier.tree.LiteralCommandNode
@@ -12,7 +12,7 @@ import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
 
 object Reply {
     private val messageArgument: RequiredArgumentBuilder<FabricClientCommandSource, String> =
-        argument("message", StringArgumentType.greedyString())
+        argument("message", StringArgument.greedyString())
 
     private val rawCommandNode: LiteralArgumentBuilder<FabricClientCommandSource> =
         literal("r")

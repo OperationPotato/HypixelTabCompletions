@@ -1,7 +1,7 @@
 package com.operationpotato.hypixeltabcompletions.commands
 
 import com.mojang.brigadier.CommandDispatcher
-import com.mojang.brigadier.arguments.StringArgumentType
+import net.minecraft.commands.arguments.StringArgument
 import com.mojang.brigadier.builder.LiteralArgumentBuilder
 import com.mojang.brigadier.builder.RequiredArgumentBuilder
 import com.mojang.brigadier.tree.LiteralCommandNode
@@ -14,25 +14,25 @@ import net.minecraft.commands.arguments.EntityArgument
 
 object Guild {
     private val messageArgument: RequiredArgumentBuilder<FabricClientCommandSource, String> =
-        argument("message", StringArgumentType.greedyString())
+        argument("message", StringArgument.greedyString())
 
     private val guildNameArgument: RequiredArgumentBuilder<FabricClientCommandSource, String> =
-        argument("name", StringArgumentType.greedyString())
+        argument("name", StringArgument.greedyString())
 
     private val playerArgument: RequiredArgumentBuilder<FabricClientCommandSource, EntitySelector> =
         argument("player", EntityArgument.player())
 
     private val memberArgument: RequiredArgumentBuilder<FabricClientCommandSource, String> =
-        argument("member", StringArgumentType.string())
+        argument("member", StringArgument.string())
 
     private val memberRankArguments: RequiredArgumentBuilder<FabricClientCommandSource, String> =
-        argument("member", StringArgumentType.string()).then(
-            argument("rank", StringArgumentType.greedyString())
+        argument("member", StringArgument.string()).then(
+            argument("rank", StringArgument.greedyString())
         )
 
     private val memberKickReasonArguments: RequiredArgumentBuilder<FabricClientCommandSource, String> =
-        argument("member", StringArgumentType.string()).then(
-            argument("reason", StringArgumentType.greedyString())
+        argument("member", StringArgument.string()).then(
+            argument("reason", StringArgument.greedyString())
         )
 
     private val rawCommandNode: LiteralArgumentBuilder<FabricClientCommandSource> =

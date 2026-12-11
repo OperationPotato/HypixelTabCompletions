@@ -1,7 +1,7 @@
 package com.operationpotato.hypixeltabcompletions.commands
 
 import com.mojang.brigadier.CommandDispatcher
-import com.mojang.brigadier.arguments.StringArgumentType
+import net.minecraft.commands.arguments.StringArgument
 import com.mojang.brigadier.builder.LiteralArgumentBuilder
 import com.mojang.brigadier.builder.RequiredArgumentBuilder
 import com.mojang.brigadier.tree.LiteralCommandNode
@@ -13,8 +13,8 @@ import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
 object Whisper {
     // todo: friend suggestions
     private val whisperArguments: RequiredArgumentBuilder<FabricClientCommandSource, String> =
-        argument("player", StringArgumentType.string())
-            .then(argument("message", StringArgumentType.greedyString()))
+        argument("player", StringArgument.string())
+            .then(argument("message", StringArgument.greedyString()))
 
     private val rawCommandNode: LiteralArgumentBuilder<FabricClientCommandSource> =
         literal("message")

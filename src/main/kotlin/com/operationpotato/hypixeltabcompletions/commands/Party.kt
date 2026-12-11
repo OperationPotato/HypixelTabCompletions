@@ -1,7 +1,7 @@
 package com.operationpotato.hypixeltabcompletions.commands
 
 import com.mojang.brigadier.CommandDispatcher
-import com.mojang.brigadier.arguments.StringArgumentType
+import net.minecraft.commands.arguments.StringArgument
 import com.mojang.brigadier.builder.LiteralArgumentBuilder
 import com.mojang.brigadier.builder.RequiredArgumentBuilder
 import com.mojang.brigadier.tree.LiteralCommandNode
@@ -10,7 +10,7 @@ import com.operationpotato.hypixeltabcompletions.utils.Utils
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
-import net.minecraft.commands.SharedSuggestionProvider
+import net.minecraft.commands.suggestions.SuggestionContext
 import net.minecraft.commands.arguments.selector.EntitySelector
 import net.minecraft.commands.arguments.EntityArgument
 
@@ -19,15 +19,15 @@ object Party {
         argument("player", EntityArgument.player())
 
     private val partyMemberSuggestion: RequiredArgumentBuilder<FabricClientCommandSource, String> =
-        argument("member", StringArgumentType.string()).suggests { _, builder ->
+        argument("member", StringArgument.string()).suggests { _, builder ->
             PartyUtils.requestPartyInfo()
-            SharedSuggestionProvider.suggest(PartyUtils.partyMembers, builder)
+            SuggestionContext.suggest(PartyUtils.partyMembers, builder)
         }
 
     val messageArgument: RequiredArgumentBuilder<FabricClientCommandSource, String> =
-        argument("message", StringArgumentType.greedyString()).suggests { _, builder ->
+        argument("message", StringArgument.greedyString()).suggests { _, builder ->
             PartyUtils.requestPartyInfo()
-            SharedSuggestionProvider.suggest(PartyUtils.partyMembers, builder)
+            SuggestionContext.suggest(PartyUtils.partyMembers, builder)
         }
 
     private val allInviteSettingLiteral: LiteralArgumentBuilder<FabricClientCommandSource> =

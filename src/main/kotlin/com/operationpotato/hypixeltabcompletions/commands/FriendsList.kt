@@ -1,6 +1,6 @@
 package com.operationpotato.hypixeltabcompletions.commands
 
-import com.mojang.brigadier.arguments.IntegerArgumentType
+import net.minecraft.commands.arguments.IntegerArgument
 import com.mojang.brigadier.builder.LiteralArgumentBuilder
 import com.mojang.brigadier.builder.RequiredArgumentBuilder
 import com.mojang.brigadier.tree.LiteralCommandNode
@@ -11,7 +11,7 @@ import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
 
 object FriendsList {
     private val pageArgument: RequiredArgumentBuilder<FabricClientCommandSource, Int> =
-        argument("page", IntegerArgumentType.integer(1))
+        argument("page", IntegerArgument.integer(1))
 
     private val rawCommandNode: LiteralArgumentBuilder<FabricClientCommandSource> =
         literal("fl")

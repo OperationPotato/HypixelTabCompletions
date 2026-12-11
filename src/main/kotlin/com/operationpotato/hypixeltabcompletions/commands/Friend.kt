@@ -1,8 +1,8 @@
 package com.operationpotato.hypixeltabcompletions.commands
 
 import com.mojang.brigadier.CommandDispatcher
-import com.mojang.brigadier.arguments.IntegerArgumentType
-import com.mojang.brigadier.arguments.StringArgumentType
+import net.minecraft.commands.arguments.IntegerArgument
+import net.minecraft.commands.arguments.StringArgument
 import com.mojang.brigadier.builder.LiteralArgumentBuilder
 import com.mojang.brigadier.builder.RequiredArgumentBuilder
 import com.mojang.brigadier.tree.LiteralCommandNode
@@ -18,18 +18,18 @@ object Friend {
         argument("player", EntityArgument.player())
 
     private val friendArgument: RequiredArgumentBuilder<FabricClientCommandSource, String> =
-        argument("friend", StringArgumentType.string())
+        argument("friend", StringArgument.string())
 
     private val friendNickArguments: RequiredArgumentBuilder<FabricClientCommandSource, String> =
-        argument("friend", StringArgumentType.string()).then(
-            argument("nickname", StringArgumentType.string())
+        argument("friend", StringArgument.string()).then(
+            argument("nickname", StringArgument.string())
         )
 
     private val pageArgument: RequiredArgumentBuilder<FabricClientCommandSource, Int> =
-        argument("page", IntegerArgumentType.integer(1))
+        argument("page", IntegerArgument.integer(1))
 
     private val unknownArgument: RequiredArgumentBuilder<FabricClientCommandSource, String> =
-        argument("arg", StringArgumentType.greedyString())
+        argument("arg", StringArgument.greedyString())
 
     private val rawCommandNode: LiteralArgumentBuilder<FabricClientCommandSource> =
         literal("friend")
